@@ -233,6 +233,51 @@ Sur le site, on trouvera des exemples avec du code pour l'exploiter. /
 Sinon le projet ne compilera pas
 </span>
 
+# Crée un service
+
+Dans certains cas, nous centraliserons des éléments logiques quand elles touchent à plusieurs page./
+Dans ce cas, on créera un service
+
+```bash
+ionic generate service nom-dossier/nom-service
+```
+
+Dans cet exemple, le service sert à lancer des requêtes HTTP à la pokeapi ([lien du site](https://pokeapi.co/))
+
+Pour l'utiliser dans vos page, vous devrez l'importer et l'injecter via le constucteur.
+
+```ts
+// import du service
+import { PokemonService } from '../../services/pokemon';
+...
+
+  // injection du service dans le constructeur
+  constructor(
+    private pokemonService: PokemonService,
+    ...
+  ) {}
+
+  // exemple d'utilisation
+  ngOnInit() {
+      this.pokemonService.getPokemon(1) {
+        ...
+      }
+  }
+```
+
+Dans le cas spécifique d'une requête HTTP, j'ai dû ajouter un import dans le main.ts:
+```ts
+import { provideHttpClient } from '@angular/common/http';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    ...
+    provideHttpClient(),
+    ...
+  ],
+});
+```
+
 # Créer un apk
 
 Si le projet n'a pas encore de dossier android, on peut le généré avec cette commande:

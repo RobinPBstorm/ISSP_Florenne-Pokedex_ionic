@@ -1,3 +1,4 @@
+
 # Avant de commencer
 
 ## Installer Node JS 
@@ -35,6 +36,16 @@ Avec android studio, nous pourrons mettre nos projet dans un smartphone virtuel 
 
 
 [page d'accueil du site d'android studio](https://developer.android.com/studio?hl=fr)
+
+# Si vous importez le projet depuis git
+
+Utiliser la commande, pour importer les dépendances:
+
+```bash
+npm install
+```
+
+Un dossier node_modules sera créé avec tous les fichiers
 
 # Pour commencer
 

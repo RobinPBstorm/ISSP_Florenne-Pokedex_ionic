@@ -1,0 +1,44 @@
+<ion-header>
+    <ion-toolbar [style.--background]="mainColor">
+      <!-- slot donne la position de ce bouton 
+       start à gauche, end à droite -->
+      <ion-button slot="start" [routerLink]="['/']">
+         
+        <ion-icon slot="icon-only" [icon]="arrowBackOutline"></ion-icon>
+
+      </ion-button>
+
+      <ion-title>{{ pokemon?.name | titlecase }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  @if (pokemon) {
+    <ion-content [style.--background]="'linear-gradient(to bottom, ' + mainColor + ', #ffffff)'">
+      <ion-item-sliding>
+        <ion-item>
+          <ion-card>
+            <img [src]="pokemon.sprites.front_default" (click)="scream()"/>
+            <ion-card-content>
+              <p><strong>Taille :</strong> {{ pokemon.height }}</p>
+              <p><strong>Poids :</strong> {{ pokemon.weight }}</p>
+              
+              <!-- puce des type -->
+              @for (type of pokemon.types; track type) {
+                  <ion-chip [style.--background]="TYPE_COLORS[type.type.name]">
+                    {{ type.type.name }}
+                  </ion-chip>
+                }
+            </ion-card-content>
+          </ion-card>
+        </ion-item>
+        @if (pokemon.id) {
+          @if (pokemon.id > 1) {
+            <ion-item-options side="start" (ionSwipe)="onSwipeLeft()"></ion-item-options>
+          }
+          <ion-item-options side="end" (ionSwipe)="onSwipeRight()"></ion-item-options>
+        }
+      </ion-item-sliding>
+    </ion-content>
+  }
+
+ 

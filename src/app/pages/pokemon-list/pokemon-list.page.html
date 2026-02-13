@@ -1,0 +1,24 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Pokédex</ion-title>
+      <!-- <ion-searchbar show-clear-button="always" value="Always Show"></ion-searchbar> -->
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+     <ion-list>
+      @for (pokemon of pokemons; track pokemon.name) {
+
+        <ion-item [routerLink]="['/pokemon', pokemon.name]">
+          {{ pokemon.name | titlecase }}
+        </ion-item>
+      }
+      @empty {
+        <ion-item>La liste est vide</ion-item>
+      }
+    </ion-list>
+
+    <ion-infinite-scroll (ionInfinite)="loadPokemon($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </ion-content>

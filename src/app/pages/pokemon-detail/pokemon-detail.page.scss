@@ -1,0 +1,42 @@
+ion-chip {
+    color: "white";
+}
+ion-button {
+    // --background au lieu de background pour les composants ionics
+    // noir avec une opacité de 35%
+    --background: rgba(0,0,0,0.35);
+}
+
+ion-item-sliding {
+    height: 100%;
+}
+ion-item {
+    height: 100%;
+    // par défaut ion-item à un fond blanc
+    --background: transparent;
+}
+ion-card {
+    width: 90%;
+    // centre les textes et les images
+    text-align: center;
+    min-height: 70vh;
+}
+
+img {
+    // maintient l'aspect pixel art en cas zoom
+    // sans ça, l'image deviendrait légèrement floutée
+    image-rendering: pixelated;
+    width:50%;
+    max-width: 30%;
+    height: auto;
+    max-height: 50%;
+}
+
+// Régle css qui s'applique en fonction du type d'écran et sur ces dimensions
+// ratio = largeur / longueur
+@media screen and (max-aspect-ratio: 6/8) {
+    img {
+        width:60%;
+        max-width: 50%;
+    }
+}
